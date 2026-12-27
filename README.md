@@ -1,6 +1,6 @@
 # Spending, a kit of [furb](https://github.com/uael/furb2)
 
-`/usage` says what agents cost, for each limit, agent, session, account, model, kit and hour, and enter shows what a row is made of. `/budget 5` stops an agent at 5 dollars until a person gives more, and `/budget tokens=100000` at so many tokens.
+`/usage` says what agents cost, for each limit, session with all that it began, session alone, account, model, kit and hour, and enter shows what a row is made of. `/budget 5` stops an agent at 5 dollars until a person gives more, and `/budget tokens=100000` at so many tokens.
 
 To begin, type `/install uael/furb-spending`.
 

@@ -1,6 +1,6 @@
 """spending in the window: /usage says what all cost, by what, and who used up each limit, and beside the model stands what is used of a bound."""
 own = state("usage", by="limit", days=1, into=[])  # into: the rows that he went into, each as [by, key, name]
-TABS = {"limit": "Limits", "agent": "Agents", "session": "Sessions", "account": "Accounts", "model": "Models", "kit": "Kits", "hour": "Hours", "feature": "Tasks"}
+TABS = {"limit": "Limits", "session": "Sessions", "agent": "Alone", "account": "Accounts", "model": "Models", "kit": "Kits", "hour": "Hours", "feature": "Tasks"}
 
 def tabs():
   gone = [one_[0] for one_ in own.into]

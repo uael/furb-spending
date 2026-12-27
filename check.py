@@ -140,10 +140,10 @@ type Go
 key enter
 see/20 It is done
 """
-PAYS = "spending window 9 | /usage shows the cost of each agent, session, kit and day, what a subscription covers, and which agent uses up a limit" + COSTS + """type /usage
+PAYS = "spending window 9 | /usage shows the cost of each session, kit and day, what a subscription covers, and which agent uses up a limit" + COSTS + """type /usage
 key enter
 see/20 $1.25 to pay
-key right
+key right right
 see main in p
 key down enter
 see › main

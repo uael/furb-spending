@@ -1,5 +1,5 @@
 title = "Spending"
-about = "/usage says what each session, agent, account, model and kit cost and who uses up a limit, and /budget stops an agent at a bound until you say yes."
+about = "/usage says what each session, account, model and kit cost and who uses up a limit, and /budget stops an agent at a bound until you say yes."
 size = { tokens = 12000, why = "it sums what all cost in seven ways, with a bound that stops an agent" }
 
 [settings.usd]
