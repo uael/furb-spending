@@ -1,5 +1,5 @@
 """spending: says what all sessions cost and who used up a limit, and bounds what an agent may spend."""
-COMMANDS = {"budget": "Bind an agent. How many dollars, or tokens=100000, it may spend from now on"}
+COMMANDS = {"budget": "Stop this agent at so many dollars, or at tokens=100000, until you say that it may spend more"}
 MARKS = 0.5, 0.9  # a line at each reply would cost tokens in each later one
 vars(me).update({"may": None, "spent": [0, 0], "bound": False, "holds": [], "at": ["", ""]} | vars(me))  # bound: another one gave it. holds: the question for more, and what budget() gets of its answer. at: the name and the id of this session
 
@@ -13,6 +13,7 @@ async def usage(by="agent", days=1):
 def budget(usd: float = None, tokens: int = None, name: "session" = ""):
   """Bind yourself, or the agent of that name: what it may spend from now on, in dollars or in tokens that came from no cache. It reads that at half and at nine tenths, and at the end stands still until a person gives more. 0 ends a bound, and with neither you see what is used."""
   if name not in ("", me.name): return call("furb", {"do": "run", "in": name, "code": f"budget({usd!r}, {tokens!r})\n"})
+  if usd == 0 and tokens is None: tokens = 0
   if (usd, tokens) != (None, None):
     own, had = _who() == me.name, _may()
     if own and me.bound and any(was and now is not None and not 0 < now <= was - took for was, now, took in zip(had, (usd, tokens), me.spent)): raise Refused("Another one gave you this bound, so you can only make it smaller")

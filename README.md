@@ -1,9 +1,40 @@
-# Spending, a kit of [furb](https://github.com/uael/furb2)
+# Spending
 
-`/usage` says what agents cost, for each limit, session with all that it began, session alone, account, model, kit and hour, and enter shows what a row is made of. `/budget 5` stops an agent at 5 dollars until a person gives more, and `/budget tokens=100000` at so many tokens.
+Shows what each session, model and account costs. You see who uses up your limits, and stop an agent with /budget at a sum that you name.
 
-To begin, type `/install uael/furb-spending`.
+<img src="window.webp" width="760" alt="The view that /usage opens: what is to pay, what the subscription covers, and one bar for each session.">
 
-A sum has two parts that never mix: what is to pay, and what a subscription covers, at list price. An answer whose price nobody knows is counted and named. An agent reads what it used at half and at nine tenths of its bound. At the end no model is asked, and a person says how much more it may spend.
+It's a kit for [furb](https://github.com/uael/furb). In a session, type:
 
-A kit that pays for a service itself writes a line `{"at": 1700000000, "usd": 0.02}` into `$FURB_HOME/<kit>/paid.jsonl`. `usd` is null where nobody knows the price.
+```
+/install spending
+```
+
+## See what it costs
+
+`/usage` begins with the limits of your accounts. Press `enter` on one to see which sessions used it up.
+
+| Key | What it does |
+| --- | --- |
+| `←` `→` | groups the costs by session, agent, account, model, kit, hour or task |
+| `t` | today, or the last 7 days |
+| `enter` | shows what a row is made of |
+
+What you have to pay stands apart from what a subscription covers, which is counted at list price. When nobody knows the price of a reply, the view says so and doesn't count it as zero.
+
+## Stop an agent at a sum
+
+| Type | What it does |
+| --- | --- |
+| `/budget 5` | stops this agent once it has spent another $5 |
+| `/budget tokens=100000` | the same in tokens |
+| `/budget` | shows what it has used |
+| `/budget 0` | takes the bound away |
+
+The agent is told at half and at 90 percent. At the end it stops and asks you how much more it may spend. For a bound that every agent starts with, open `/config` and look for `Spending`.
+
+## Limits
+
+- It only knows what furb spent. Other programs on the same account aren't in it.
+- Costs by task need the kit [tasks](https://github.com/uael/furb-tasks). They also show how long each task took, from your request until it was done.
+- The cost of each reply is kept in `~/.furb/home/spending`, even after you delete the session.

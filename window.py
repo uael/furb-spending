@@ -1,6 +1,6 @@
 """spending in the window: /usage says what all cost, by what, and who used up each limit, and beside the model stands what is used of a bound."""
 own = state("usage", by="limit", days=1, into=[])  # into: the rows that he went into, each as [by, key, name]
-TABS = {"limit": "Limits", "session": "Sessions", "agent": "Alone", "account": "Accounts", "model": "Models", "kit": "Kits", "hour": "Hours", "feature": "Tasks"}
+TABS = {"limit": "Limits", "session": "Sessions", "agent": "Agents", "account": "Accounts", "model": "Models", "kit": "Kits", "hour": "Hours", "feature": "Tasks"}
 
 def tabs():
   gone = [one_[0] for one_ in own.into]
@@ -27,12 +27,12 @@ def limits(those):
   return those
 
 class Usage(Sheet):
-  heads, empty = 3, "Nothing was used in that time"
+  empty = "Nothing was used in that time"
   def head(self):
     got, on_ = sums() or {"first": "", "more": []}, lambda said, what, now_: (f" {said} ", "bold mark" if now_ else "dim", f"usage {what}")
     when_ = [on_("Today", "1", own.days == 1), on_("7 days", "7", own.days == 7)] if own.by != "kit" and "limit" not in [one_[0] for one_ in own.into] else []
     where = "".join(f" › {name}" for _, _, name in own.into)
-    return column(text(("Usage", "bold"), (where, "dim"), (f"   {self.sought}", ""), *[("▏", "accent")] * bool(self.sought), right=when_, left=2, cut=True),
+    return column(text(("Usage", "bold"), *[(f"   {self.sought}", ""), ("▏", "accent")] if self.sought else [(where, "dim")], right=[*way_out(*when_), "  "], left=2, cut=True),
       text((got["first"], "bold"), ("   " * bool(got["first"]) + ". ".join(got["more"]), "dim"), left=2),
       text(*[on_("Days" if by == "hour" and own.days > 1 else TABS[by], by, by == own.by) for by in tabs()], left=1, cut=True))
   def rows(self):
@@ -48,7 +48,7 @@ class Usage(Sheet):
       note = short(with_, names - len(name_) - 2) if names - len(name_) - 2 >= min(6, len(with_)) else ""
       full = [round(share * bar) for share in shares] if bar >= 8 else []
       does = [("enter", "show what it is made of", lambda key_=key_, name=name: enters(key_, name))] if own.by not in ("kit", "feature") and len(tabs()) > 1 else []
-      made.append(item(key_, [(name_, ""), ("  " + note, "faint"), " " * (names - len(name_) - len(note)), *[("━" * n, look_) for n, look_ in zip(full, ("dim", "accent"))]], [(f"{said:>{n}}", "" if head == "to pay" else "dim") for said, n, head in zip(numbers, size_, heads)], does))
+      made.append(item(key_, [(name_, ""), ("  " + note, "faint"), (" " * (names - len(name_) - len(note)), "fills"), *[("━" * n, look_) for n, look_ in zip(full, ("dim", "accent"))]], [(f"{said:>{n}}", "" if head == "to pay" else "dim") for said, n, head in zip(numbers, size_, heads)], does))
     return made
   def turns(self, by): those = tabs(); goes(those[(those.index(own.by) + by) % len(those)] if own.by in those else those[0])
   def keys(self):

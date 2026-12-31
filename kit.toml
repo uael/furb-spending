@@ -1,17 +1,17 @@
 title = "Spending"
-about = "/usage says what each session, account, model and kit cost and who uses up a limit, and /budget stops an agent at a bound until you say yes."
+about = "Shows what each session, model and account costs. You see who uses up your limits, and stop an agent with /budget at a sum that you name."
 size = { tokens = 12000, why = "it sums what all cost in seven ways, with a bound that stops an agent" }
 
 [settings.usd]
-title = "Bound for each agent"
+title = "Stop each agent at"
 type = "number"
 default = 0
 words = { "0" = "no bound", "*" = "$*" }
-about = "What each agent may spend at list price before a person is asked. 0 is no bound"
+about = "What one agent may spend, at list price, before it stops and asks you. 0 means no bound"
 
 [settings.tokens]
-title = "The same in tokens"
+title = "Stop each agent at, in tokens"
 type = "number"
 default = 0
 words = { "0" = "no bound", "*" = "* tokens" }
-about = "How many tokens that came from no cache each agent may take before a person is asked. 0 is no bound"
+about = "How many new tokens, so none that came from a cache, one agent may use before it stops and asks you. 0 means no bound"

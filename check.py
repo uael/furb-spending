@@ -60,8 +60,8 @@ def features(w):
   """How long people wait for what they ask for, and what it takes"""
   now = time.time()
   log(w, "one", {"usd": 3, "new": 20000})
-  w.go("await task('Red door')")
-  w.go("await task('Blue door')")
+  w.go("await task('Red door', 'It is red')")
+  w.go("await task('Blue door', 'It is blue')")
   w.go("await end_task('Red door', 'Red', 'touch red')")
   said = w.go("await usage('feature')")
   assert "0 min from the wish until it works. 1 thing done here. All work of this project took 20k tokens and $3.00 for each" in said and "Red door: took 0 min" in said and "Blue" not in said, said
@@ -93,6 +93,14 @@ def again(w):
   assert not w.replies()
   w.go("/# @ada\nresume()")
   assert w.replies() and w.heap.furb.me.spent[1] == 0 and not [id for id in w.open if id[:3] == "ask"]
+
+def lifted(w):
+  """A 0 ends each bound, the one in tokens too"""
+  w.go("/# @ada\nbudget(None, 100)")
+  assert w.heap.furb.me.may == [0, 100]
+  w.go("/# @ada\nbudget(0)")
+  spends(w, 2)
+  assert w.heap.furb.me.may == [0, 0] and not w.asked, w.asked
 
 def smaller(w):
   """Who has a bound from another can only make it smaller"""
@@ -178,6 +186,7 @@ if __name__ == "__main__":
     marks: ("any(before < mark", "any(0 < mark"),
     stops: ('if "" not in held: pause()', ""),
     again: ('if _who()[:1] != "@"', "if False"),
+    lifted: ("if usd == 0 and tokens is None: tokens = 0", ""),
     smaller: ("me.bound = not own", "me.bound = False"),
     priceless: ('used.get("usd") is None', "False"),
     shrinks: ('"spent": [0, 0]', '"spend": [0, 0]'),
