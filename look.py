@@ -73,7 +73,9 @@ def sums(by, days=1, into=(), done=()):
   since, limits = today - 86400 * (days - 1), _limits(db)
   tail = lambda id: names[id]["folder"].rstrip("/").rpartition("/")[2]
   def root(id):
-    for _ in names: id = names[id]["by"] if names[id]["by"] in names else id
+    seen = set()
+    while names[id]["by"] in names and id not in seen:  # a step for each parent, not for each session: this runs for each reply
+      seen.add(id); id = names[id]["by"]
     return id
   for key, one in into:
     if key == "limit": since = limits.get(tuple(one.split("\t")), [0, 0, since])[2]

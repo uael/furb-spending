@@ -1,6 +1,6 @@
 """What the kit spending holds, each with its planted fault. In the folder of furb: PYTHONPATH=check uv run -q --no-project -p 3.14 python -B ../furb-spending/check.py
 The plays at the end run in the real furb, once that is built: --with pyte before python"""
-import json, pathlib, sqlite3, time
+import json, pathlib, resource, sqlite3, time
 from kit import prove
 
 def log(w, id, *used, by="@ada", born=0, name=""):
@@ -49,6 +49,18 @@ def limits(w):
   log(w, "one", {"usd": 3, "at": now - 90, "limits": {"5 h": [0.9, now + 9000]}}, {"usd": 1, "at": now - 60, "limits": {"5 h": [0.1, now + 9000]}})
   log(w, "two", {"usd": 3, "at": now - 30, "limits": {"5 h": [0.4, now + 9000]}})
   assert "a, 5 h, two 75%, one 25%: used 40%" in w.go("await usage('limit')")
+
+def many(w):
+  """What all cost is summed in seconds, also over thousands of sessions"""
+  w.put("home/spending/.keep", "")
+  with sqlite3.connect(w.folder / "home/spending/replies") as db:
+    db.execute("create table log(id text primary key, upto, changed, said)")
+    db.execute("create table reply(log, row, at, account, model, usd, plan, tokens, primary key(log, row)) without rowid")
+    db.executemany("insert into log values(?, 0, 0, ?)", [(f"s{n}", json.dumps({"id": f"s{n}", "name": f"s{n}", "project": "p", "folder": "/x", "by": "@ada"})) for n in range(5000)])
+    db.executemany("insert into reply values(?, ?, ?, 'a', 'm', 1, 1, 1)", [(f"s{n % 5000}", n, time.time()) for n in range(30000)])
+  took = lambda: resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime  # of the processor, since the clock also counts who works beside it
+  began = took()
+  assert "$30,000.00 covered" in w.go("await usage()") and took() - began < 5, took() - began
 
 def kits(w):
   """What a service of a kit cost since it began"""
@@ -179,6 +191,7 @@ see/20 $0.00 of $4.00"""
 
 if __name__ == "__main__":
   prove(str(pathlib.Path(__file__).resolve().parent), {
+    many: ('while names[id]["by"] in names and id not in seen:', 'for _ in [n for n in names if names[id]["by"] in names]:'),
     costs: ('one[1 if plan else 2] + (usd or 0)', 'one[2] + (usd or 0)'),
     kept: ("at >= ? and said", "? is not null and said"),
     limits: ("one[2] = at", "pass"),

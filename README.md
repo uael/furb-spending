@@ -2,7 +2,7 @@
 
 Shows what each session, model and account costs. You see who uses up your limits, and stop an agent with /budget at a sum that you name.
 
-<img src="window.webp" width="760" alt="The view that /usage opens: what is to pay, what the subscription covers, and one bar for each session.">
+<img src="window.webp" width="760" alt="The view that /usage opens: what is to pay, what the subscription covers, and one bar for each agent.">
 
 It's a kit for [furb](https://github.com/uael/furb). In a session, type:
 
